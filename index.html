@@ -456,6 +456,9 @@ const printsFor=a=>PRINTS.filter(([s])=>!s.startsWith("Canvas")||a.w*a.h>=99);
 const COMMISSIONS=[["Mini, 4×4 in","from $75"],["8×10 in","from $175"],["Round, 10 in","from $200"],["16×20 in","from $375"],["22×28 in","from $550"]];
 const ART=[
  {id:"pink-cockatoo", title:"Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#8fb0cf", desc:"A Major Mitchell's-style cockatoo glowing coral and pink against a cloudy blue sky."},
+ {id:"pink-cockatoo-blush", title:"Pink on Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#f0a7a4", desc:"A companion to the blue cockatoo: a coral-red cockatoo with a wild crest, set against a soft blush-pink background."},
+ {id:"fall-road", title:"Autumn Lane", cat:["landscapes"], w:10, h:8, depth:0.15, edge:"#2b2f2a", desc:"A winding road past a white rail fence, under trees blazing gold and red."},
+ {id:"green-eye", title:"Green Eye Study", cat:["drawings"], w:9, h:7, depth:0.03, edge:"#efedea", medium:"Colored pencil on paper", desc:"A colored-pencil study from Audrey's sketchbook: a green eye with fine lashes and soft rosy skin tones."},
  {id:"white-horse", title:"White Horse in the Tall Grass", cat:["wildlife"], w:18, h:24, exact:true, depth:.75, edge:"#25331f", desc:"A white horse glancing back over its shoulder, standing in sunlit grass against a deep green background."},
  {id:"phoenix", title:"Phoenix Rising", cat:["birds"], w:16, h:20, depth:.75, edge:"#2a2f55", desc:"A fiery phoenix spreading its wings in coral, gold and crimson against a deep indigo sky."},
  {id:"white-cockatoo", title:"Cockatoo in Green", sold:true, cat:["birds"], w:22, h:28, depth:0.75, edge:"#5f8c4f", desc:"Soft white plumage with a pink crest and lilac wings, set against a dappled green."},
@@ -474,12 +477,13 @@ const ART=[
  {id:"frog", title:"Pond Frog", cat:["wildlife","water","minis"], w:4, h:4, depth:0.6, edge:"#2d4a6a", desc:"A wide-eyed green frog peering up from the pond."},
  {id:"swan-pair", title:"Two Swans", cat:["birds","water","minis"], w:4, h:4, depth:0.6, edge:"#1d2430", desc:"A pair of swans drifting together on a night-dark lake."},
  {id:"golden-wave", title:"Golden Wave", cat:["landscapes","water","minis"], w:4, h:4, depth:0.15, edge:"#c9a25a", desc:"A turquoise wave curling onto the sand at sunset."},
+ {id:"mountain-lake", title:"Mountain Lake", cat:["landscapes","water","minis"], w:4, h:4, depth:0.15, edge:"#2f7fc9", desc:"A snowy peak reflected in a rippling blue lake, with puffy clouds overhead."},
  {id:"sunflower-meadow", title:"Sunflower Meadow", cat:["landscapes","minis"], w:4, h:4, depth:0.15, edge:"#6aa04a", desc:"Wild sunflowers below a mountain under a lavender-and-gold sky."}
 ];
 const origPrice=a=>a.price||(a.cat.includes("minis")?MINI_PRICE:null)||"$"+Math.max(MIN_ORIGINAL,Math.round((a.round?a.w*2:a.w+a.h)*RATE/5)*5);
 const dimText=a=>{const q=a.exact?"":" (approx.)"; return a.round?`${a.w} in round${q}`:`${a.w} × ${a.h} in${q}`;};
-const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1498,983],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1246],"fox":[261,355],"hummingbird":[1422,1011],"white-horse":[1198,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[606,581],"golden-wave":[578,548],"sunflower-meadow":[594,539]};
-const FILTERS=[["all","All"],["birds","Birds"],["wildlife","Wildlife"],["pets","Pets"],["water","Water"],["landscapes","Landscapes"],["minis","Minis"],["sold","Collected"]];
+const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1498,983],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1246],"fox":[261,355],"hummingbird":[1422,1011],"pink-cockatoo-blush":[596,696],"fall-road":[1600,1255],"green-eye":[1374,1132],"mountain-lake":[1049,1067],"white-horse":[1198,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[606,581],"golden-wave":[578,548],"sunflower-meadow":[594,539]};
+const FILTERS=[["all","All"],["birds","Birds"],["wildlife","Wildlife"],["pets","Pets"],["water","Water"],["landscapes","Landscapes"],["minis","Minis"],["drawings","Drawings"],["sold","Collected"]];
 const EMAIL="audreyascott@hotmail.com";
 // Paste a Formspree form URL here (https://formspree.io/f/xxxxxxx) to have requests emailed to Audrey.
 const FORM_ENDPOINT="https://formspree.io/f/xaeoavll";
@@ -511,7 +515,7 @@ function openLB(i){
   const im=$("lbImg"); im.src=src(a); im.alt=a.desc; im.className=a.round?"round":"";
   $("lbTag").textContent=a.cat.map(c=>FILTERS.find(f=>f[0]===c)[1]).join(" · ");
   $("lbTitle").textContent=a.title; $("lbDesc").textContent=a.desc;
-  $("lbDl").innerHTML=`<dt>Medium</dt><dd>Acrylic on canvas</dd><dt>Size</dt><dd>${dimText(a)}</dd>${a.frameNote?`<dt>Frame</dt><dd>${a.frameNote}</dd>`:""}<dt>Available</dt><dd>${a.sold?"Original sold · prints on request":"Prints on request"}</dd>`;
+  $("lbDl").innerHTML=`<dt>Medium</dt><dd>${a.medium||"Acrylic on canvas"}</dd><dt>Size</dt><dd>${dimText(a)}</dd>${a.frameNote?`<dt>Frame</dt><dd>${a.frameNote}</dd>`:""}<dt>Available</dt><dd>${a.sold?"Original sold · prints on request":"Prints on request"}</dd>`;
   $("lbNote").textContent="";
   $("lb").classList.add("open"); document.body.style.overflow="hidden"; $("lbX").focus();
 }
@@ -652,7 +656,7 @@ function vRender(){
   st.style.perspectiveOrigin=`${cx}px ${cy}px`; st.style.perspective=Math.round(Math.max(W,H)*(room?4:2.2))+"px";
   vGeo={k:room?.45:Math.min(1,Math.max(.4,W/300)),museum,dark,glass:!!g.f,L};
   $("vwSheen").style.background = museum ? "linear-gradient(to bottom, rgba(255,240,215,.55), rgba(255,240,215,0) 45%, rgba(0,0,0,.4))" : "none";
-  const lb=$("vwLabel"); lb.innerHTML=`<b>${a.title}</b>Audrey<br>Acrylic on canvas<br>${dimText(a)}`;
+  const lb=$("vwLabel"); lb.innerHTML=`<b>${a.title}</b>Audrey<br>${a.medium||"Acrylic on canvas"}<br>${dimText(a)}`;
   lb.style.display = room ? "none" : "";
   if(wide){ lb.style.left=Math.min(cx+W/2+30,SW-185)+"px"; lb.style.top=(cy+H/2-lb.offsetHeight)+"px"; }
   else { lb.style.left=(SW/2-85)+"px"; lb.style.top=Math.min(cy+H/2+24,SH-lb.offsetHeight-44)+"px"; }
