@@ -478,7 +478,7 @@ const ART=[
 ];
 const origPrice=a=>a.price||(a.cat.includes("minis")?MINI_PRICE:null)||"$"+Math.max(MIN_ORIGINAL,Math.round((a.round?a.w*2:a.w+a.h)*RATE/5)*5);
 const dimText=a=>{const q=a.exact?"":" (approx.)"; return a.round?`${a.w} in round${q}`:`${a.w} × ${a.h} in${q}`;};
-const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1498,983],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1246],"fox":[261,355],"hummingbird":[1422,1011],"white-horse":[1194,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[606,581],"golden-wave":[578,548],"sunflower-meadow":[594,539]};
+const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1498,983],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1246],"fox":[261,355],"hummingbird":[1422,1011],"white-horse":[1198,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[606,581],"golden-wave":[578,548],"sunflower-meadow":[594,539]};
 const FILTERS=[["all","All"],["birds","Birds"],["wildlife","Wildlife"],["pets","Pets"],["water","Water"],["landscapes","Landscapes"],["minis","Minis"],["sold","Collected"]];
 const EMAIL="audreyascott@hotmail.com";
 // Paste a Formspree form URL here (https://formspree.io/f/xxxxxxx) to have requests emailed to Audrey.
