@@ -456,7 +456,7 @@ const printsFor=a=>PRINTS.filter(([s])=>!s.startsWith("Canvas")||a.w*a.h>=99);
 const COMMISSIONS=[["Mini, 4×4 in","from $75"],["8×10 in","from $175"],["Round, 10 in","from $200"],["16×20 in","from $375"],["22×28 in","from $550"]];
 const ART=[
  {id:"pink-cockatoo", title:"Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#8fb0cf", desc:"A Major Mitchell's-style cockatoo glowing coral and pink against a cloudy blue sky."},
- {id:"pink-cockatoo-blush", title:"Pink on Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#f0a7a4", desc:"A companion to the blue cockatoo: a coral-red cockatoo with a wild crest, set against a soft blush-pink background."},
+ {id:"pink-cockatoo-blush", title:"Pink on Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#d9b6e8", desc:"A companion to the blue cockatoo: a rosy-pink cockatoo with a wild, sunlit crest, set against a soft lilac-pink background."},
  {id:"fall-road", title:"Autumn Lane", cat:["landscapes"], w:10, h:8, depth:0.15, edge:"#2b2f2a", desc:"A winding road past a white rail fence, under trees blazing gold and red."},
  {id:"green-eye", title:"Green Eye Study", cat:["drawings"], w:9, h:7, depth:0.03, edge:"#efedea", medium:"Colored pencil on paper", desc:"A colored-pencil study from Audrey's sketchbook: a green eye with fine lashes and soft rosy skin tones."},
  {id:"white-horse", title:"White Horse in the Tall Grass", cat:["wildlife"], w:18, h:24, exact:true, depth:.75, edge:"#25331f", desc:"A white horse glancing back over its shoulder, standing in sunlit grass against a deep green background."},
@@ -482,7 +482,7 @@ const ART=[
 ];
 const origPrice=a=>a.price||(a.cat.includes("minis")?MINI_PRICE:null)||"$"+Math.max(MIN_ORIGINAL,Math.round((a.round?a.w*2:a.w+a.h)*RATE/5)*5);
 const dimText=a=>{const q=a.exact?"":" (approx.)"; return a.round?`${a.w} in round${q}`:`${a.w} × ${a.h} in${q}`;};
-const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1498,983],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1246],"fox":[261,355],"hummingbird":[1422,1011],"pink-cockatoo-blush":[596,696],"fall-road":[1600,1255],"green-eye":[1374,1132],"mountain-lake":[1049,1067],"white-horse":[1198,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[606,581],"golden-wave":[578,548],"sunflower-meadow":[594,539]};
+const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1498,983],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1246],"fox":[261,355],"hummingbird":[1422,1011],"pink-cockatoo-blush":[1245,1600],"fall-road":[1600,1255],"green-eye":[1374,1132],"mountain-lake":[1049,1067],"white-horse":[1198,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[606,581],"golden-wave":[578,548],"sunflower-meadow":[594,539]};
 const FILTERS=[["all","All"],["birds","Birds"],["wildlife","Wildlife"],["pets","Pets"],["water","Water"],["landscapes","Landscapes"],["minis","Minis"],["drawings","Drawings"],["sold","Collected"]];
 const EMAIL="audreyascott@hotmail.com";
 // Paste a Formspree form URL here (https://formspree.io/f/xxxxxxx) to have requests emailed to Audrey.
