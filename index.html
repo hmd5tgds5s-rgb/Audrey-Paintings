@@ -92,7 +92,9 @@ section{padding:64px 0}
 .filters{display:flex; flex-wrap:wrap; gap:8px}
 .chip{border:1.5px solid rgba(36,48,31,.3); background:transparent; color:var(--ink); padding:7px 14px; border-radius:999px; font:500 14px var(--body); cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
-.grid{columns:3 300px; column-gap:28px}
+.grid{display:flex; gap:28px; align-items:flex-start}
+.grid .col{flex:1; min-width:0}
+.card .mat img{width:100%}
 #gallery{padding-top:22px}
 #gallery .sec-head{align-items:center; margin-bottom:22px}
 .card{break-inside:avoid; margin:0 0 30px; display:block; width:100%; border:0; padding:0; background:none; text-align:left; cursor:pointer; color:inherit; font:inherit}
@@ -103,7 +105,7 @@ section{padding:64px 0}
 .card .meta{display:flex; justify-content:space-between; gap:10px; padding:10px 2px 0; align-items:baseline}
 .card .t{font-family:var(--display); font-size:19px; line-height:1.2}
 .card .s{font-size:13px; color:var(--muted); white-space:nowrap}
-@media (max-width:600px){ .grid{columns:1} .card{margin-bottom:26px} .card .mat{padding:10px} .card .t{font-size:20px} }
+@media (max-width:600px){ .card{margin-bottom:26px} .card .mat{padding:10px} .card .t{font-size:20px} }
 .sold{font:600 11px var(--body); letter-spacing:.06em; text-transform:uppercase; color:var(--paper); background:var(--plum); padding:2px 7px; border-radius:999px; vertical-align:3px; margin-left:4px}
 .faq-list{display:grid; gap:10px; max-width:820px}
 .faq details{background:var(--paper); padding:0 20px; box-shadow:0 4px 14px rgba(36,48,31,.1)}
@@ -455,29 +457,29 @@ const printsFor=a=>PRINTS.filter(([s])=>!s.startsWith("Canvas")||a.w*a.h>=99);
 // Commissions: start at $75 for a mini and step up by size.
 const COMMISSIONS=[["Mini, 4×4 in","from $75"],["8×10 in","from $175"],["Round, 10 in","from $200"],["16×20 in","from $375"],["22×28 in","from $550"]];
 const ART=[
- {id:"pink-cockatoo", title:"Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#8fb0cf", desc:"A Major Mitchell's-style cockatoo glowing coral and pink against a cloudy blue sky."},
- {id:"pink-cockatoo-blush", title:"Pink on Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#d9b6e8", desc:"A companion to the blue cockatoo: a rosy-pink cockatoo with a wild, sunlit crest, set against a soft lilac-pink background."},
- {id:"fall-road", title:"Autumn Lane", cat:["landscapes"], w:10, h:8, depth:0.15, edge:"#2b2f2a", desc:"A winding road past a white rail fence, under trees blazing gold and red."},
  {id:"green-eye", title:"Green Eye Study", cat:["drawings"], w:9, h:7, depth:0.03, edge:"#efedea", medium:"Colored pencil on paper", desc:"A colored-pencil study from Audrey's sketchbook: a green eye with fine lashes and soft rosy skin tones."},
  {id:"white-horse", title:"White Horse in the Tall Grass", cat:["wildlife"], w:18, h:24, exact:true, depth:.75, edge:"#25331f", desc:"A white horse glancing back over its shoulder, standing in sunlit grass against a deep green background."},
- {id:"phoenix", title:"Phoenix Rising", cat:["birds"], w:16, h:20, depth:.75, edge:"#2a2f55", desc:"A fiery phoenix spreading its wings in coral, gold and crimson against a deep indigo sky."},
- {id:"white-cockatoo", title:"Cockatoo in Green", sold:true, cat:["birds"], w:22, h:28, depth:0.75, edge:"#5f8c4f", desc:"Soft white plumage with a pink crest and lilac wings, set against a dappled green."},
  {id:"fawn", title:"Fawn in the Ferns", cat:["wildlife"], w:6, h:4, depth:0.15, edge:"#3f6b35", desc:"A spotted fawn peeking out from a tangle of leaves and tall grass."},
+ {id:"fox", title:"Red Fox in Snow", cat:["wildlife"], w:5, h:7, depth:0.15, edge:"#2c3a4c", desc:"A red fox standing alert in a snowy night meadow."},
+ {id:"dachshund", title:"Dachshund Portrait", cat:["pets"], w:10, h:10, depth:0.6, edge:"#3f7a3a", round:true, desc:"A red dachshund looking up from the grass, painted on a round canvas."},
  {id:"longhorn-pond", title:"Longhorn Family by the Pond", cat:["wildlife","landscapes","water"], w:20, h:16, depth:.75, edge:"#7fa84a", desc:"A Texas longhorn and two calves grazing beside a pond on a bright summer day."},
  {id:"moonlit-swan", title:"Moonlit Swan", cat:["birds","water"], w:11, h:14, depth:0.75, edge:"#141a1c", desc:"A swan gliding across a dark pond under a full moon, ripples catching the light."},
+ {id:"hummingbird-garden", title:"Hummingbird in the Garden", cat:["birds"], w:8, h:6, depth:.15, edge:"#2f5a5a", desc:"A lilac-and-green hummingbird hovering beside pink, orange and purple wildflowers."},
+ {id:"white-cockatoo", title:"Cockatoo in Green", sold:true, cat:["birds"], w:22, h:28, depth:0.75, edge:"#5f8c4f", desc:"Soft white plumage with a pink crest and lilac wings, set against a dappled green."},
+ {id:"pink-cockatoo", title:"Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#8fb0cf", desc:"A Major Mitchell's-style cockatoo glowing coral and pink against a cloudy blue sky."},
+ {id:"pink-cockatoo-blush", v:2, title:"Pink on Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#d9b6e8", desc:"A companion to the blue cockatoo: a rosy-pink cockatoo with a wild, sunlit crest, set against a soft lilac-pink background."},
+ {id:"phoenix", title:"Phoenix Rising", cat:["birds"], w:16, h:20, depth:.75, edge:"#2a2f55", desc:"A fiery phoenix spreading its wings in coral, gold and crimson against a deep indigo sky."},
+ {id:"hummingbird", title:"Hummingbird", cat:["birds"], w:7, h:5, depth:0.15, edge:"#7a4a7a", desc:"An iridescent hummingbird mid-flight against a pink, gold and violet sunset sky."},
+ {id:"fall-road", title:"Autumn Lane", cat:["landscapes"], w:10, h:8, depth:0.15, edge:"#2b2f2a", desc:"A winding road past a white rail fence, under trees blazing gold and red."},
+ {id:"longhorn", title:"Longhorn in the Shade", cat:["wildlife","landscapes"], w:12, h:9, depth:0.75, edge:"#d9c37a", desc:"A Texas longhorn resting beneath an oak on a golden summer afternoon."},
  {id:"duckling", title:"Duckling Among the Lily Pads", cat:["birds","water"], w:4, h:6, depth:0.15, edge:"#3e7fa0", desc:"A fluffy yellow duckling paddling through reflections and lily pads."},
  {id:"wild-horse", title:"Wild Horse", cat:["wildlife","landscapes"], w:14, h:11, depth:0.75, edge:"#e8b960", desc:"A grey horse with a dark mane standing in a meadow of pink and gold hills."},
- {id:"moonrise-mountains", title:"Moonrise over the Mountains", cat:["landscapes"], w:6, h:6, depth:.15, edge:"#2e3f7a", frame:"gold", frameNote:"Ornate gold frame included", desc:"A full moon rising through glowing pink and gold clouds over layered blue mountains. Comes in an ornate gold frame."},
- {id:"fox", title:"Red Fox in Snow", cat:["wildlife"], w:5, h:7, depth:0.15, edge:"#2c3a4c", desc:"A red fox standing alert in a snowy night meadow."},
- {id:"hummingbird", title:"Hummingbird", cat:["birds"], w:7, h:5, depth:0.15, edge:"#7a4a7a", desc:"An iridescent hummingbird mid-flight against a pink, gold and violet sunset sky."},
- {id:"hummingbird-garden", title:"Hummingbird in the Garden", cat:["birds"], w:8, h:6, depth:.15, edge:"#2f5a5a", desc:"A lilac-and-green hummingbird hovering beside pink, orange and purple wildflowers."},
- {id:"longhorn", title:"Longhorn in the Shade", cat:["wildlife","landscapes"], w:12, h:9, depth:0.75, edge:"#d9c37a", desc:"A Texas longhorn resting beneath an oak on a golden summer afternoon."},
- {id:"dachshund", title:"Dachshund Portrait", cat:["pets"], w:10, h:10, depth:0.6, edge:"#3f7a3a", round:true, desc:"A red dachshund looking up from the grass, painted on a round canvas."},
- {id:"beach-pup", title:"Beach Day Pup", cat:["pets","minis"], w:4, h:4, depth:.15, edge:"#3d7fb5", frame:"gold", mat:"white", frameW:.45, matW:.6, frameNote:"Gold frame with white mat included", desc:"A shaggy pup in heart-shaped sunglasses and a polka-dot bandana, soaking up a day at the beach."},
  {id:"frog", title:"Pond Frog", cat:["wildlife","water","minis"], w:4, h:4, depth:0.6, edge:"#2d4a6a", desc:"A wide-eyed green frog peering up from the pond."},
+ {id:"beach-pup", title:"Beach Day Pup", cat:["pets","minis"], w:4, h:4, depth:.15, edge:"#3d7fb5", frame:"gold", mat:"white", frameW:.45, matW:.6, frameNote:"Gold frame with white mat included", desc:"A shaggy pup in heart-shaped sunglasses and a polka-dot bandana, soaking up a day at the beach."},
+ {id:"moonrise-mountains", title:"Moonrise over the Mountains", cat:["landscapes"], w:6, h:6, depth:.15, edge:"#2e3f7a", frame:"gold", frameNote:"Ornate gold frame included", desc:"A full moon rising through glowing pink and gold clouds over layered blue mountains. Comes in an ornate gold frame."},
  {id:"swan-pair", title:"Two Swans", cat:["birds","water","minis"], w:4, h:4, depth:0.6, edge:"#1d2430", desc:"A pair of swans drifting together on a night-dark lake."},
- {id:"golden-wave", title:"Golden Wave", cat:["landscapes","water","minis"], w:4, h:4, depth:0.15, edge:"#c9a25a", desc:"A turquoise wave curling onto the sand at sunset."},
  {id:"mountain-lake", title:"Mountain Lake", cat:["landscapes","water","minis"], w:4, h:4, depth:0.15, edge:"#2f7fc9", desc:"A snowy peak reflected in a rippling blue lake, with puffy clouds overhead."},
+ {id:"golden-wave", title:"Golden Wave", cat:["landscapes","water","minis"], w:4, h:4, depth:0.15, edge:"#c9a25a", desc:"A turquoise wave curling onto the sand at sunset."},
  {id:"sunflower-meadow", title:"Sunflower Meadow", cat:["landscapes","minis"], w:4, h:4, depth:0.15, edge:"#6aa04a", desc:"Wild sunflowers below a mountain under a lavender-and-gold sky."}
 ];
 const origPrice=a=>a.price||(a.cat.includes("minis")?MINI_PRICE:null)||"$"+Math.max(MIN_ORIGINAL,Math.round((a.round?a.w*2:a.w+a.h)*RATE/5)*5);
@@ -489,7 +491,7 @@ const EMAIL="audreyascott@hotmail.com";
 const FORM_ENDPOINT="https://formspree.io/f/xaeoavll";
 
 const $=id=>document.getElementById(id);
-const src=(a,thumb)=>`art/${thumb?"thumb/":""}${a.id}.${a.id==="dachshund"?"webp":"jpg"}`;
+const src=(a,thumb)=>`art/${thumb?"thumb/":""}${a.id}.${a.id==="dachshund"?"webp":"jpg"}${a.v?"?v="+a.v:""}`;
 let filter="all", shown=ART, idx=0;
 
 function renderFilters(){
@@ -499,15 +501,20 @@ function renderFilters(){
     b.onclick=()=>{filter=k; renderFilters(); renderGrid();}; $("filters").appendChild(b);
   });
 }
+let gridCols=0;
+addEventListener("resize",()=>{const W=$("grid").clientWidth, n=W>=930?3:W>=600?2:1; if(n!==gridCols) renderGrid();});
 function renderGrid(){
   shown = filter==="all" ? ART : filter==="sold" ? ART.filter(a=>a.sold) : ART.filter(a=>a.cat.includes(filter));
   const g=$("grid"); g.innerHTML="";
+  const W=g.clientWidth||innerWidth, n=W>=930?3:W>=600?2:1; gridCols=n;
+  const cols=[...Array(n)].map(()=>{const c=document.createElement("div"); c.className="col"; g.appendChild(c); return c;}), hs=Array(n).fill(0);
   shown.forEach((a,i)=>{
     const [w,h]=DIMS[a.id], tw=Math.min(720,w), th=Math.round(h*tw/w);
     const b=document.createElement("button"); b.className="card"; b.setAttribute("aria-label",`View ${a.title}`);
     b.innerHTML=`<div class="mat${a.round?" round":""}"><img src="${src(a,true)}" alt="${a.desc}" width="${tw}" height="${th}" loading="lazy"></div>
       <div class="meta"><span class="t">${a.title}${a.sold?' <span class="sold">Sold</span>':""}</span><span class="s">${a.round?a.w+" in round":a.w+" × "+a.h+" in"}</span></div>`;
-    b.onclick=()=>openLB(i); g.appendChild(b);
+    b.onclick=()=>openLB(i);
+    let k=0; hs.forEach((h,j)=>{if(h<hs[k]-.05)k=j;}); cols[k].appendChild(b); hs[k]+=(a.round?1:th/tw)+.18;
   });
 }
 function openLB(i){
