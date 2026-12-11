@@ -302,7 +302,7 @@ model-viewer:not(:defined) .ar-place{display:none}
       <p class="tag" style="margin:26px 0 8px">Starting prices</p>
       <ul class="price-list" id="commPrices" style="max-width:420px"></ul>
       <div class="comm-art">
-        <img src="art/thumb/dachshund.webp?v=4" alt="Round painting of a dachshund looking up from the grass" width="720" height="720" loading="lazy">
+        <img src="art/thumb/dachshund.webp?v=5" alt="Round painting of a dachshund looking up from the grass" width="720" height="720" loading="lazy">
         <p>A round-canvas pet portrait. Round canvases make a sweet gift and look great in a group.</p>
       </div>
     </div>
@@ -355,7 +355,7 @@ model-viewer:not(:defined) .ar-place{display:none}
 
 <section id="about">
   <div class="wrap about">
-    <img class="portrait-img" src="art/audrey.jpg?v=4" alt="Audrey smiling and hugging her dachshund in her kitchen" width="960" height="1200" loading="lazy">
+    <img class="portrait-img" src="art/audrey.jpg?v=5" alt="Audrey smiling and hugging her dachshund in her kitchen" width="960" height="1200" loading="lazy">
     <div>
       <h2 style="font-size:clamp(32px,4.4vw,48px); margin-bottom:16px">About Audrey</h2>
       <p>Audrey paints animals with personality: a cockatoo mid-ruffle, a fawn tucked into the ferns, a frog sizing you up from the pond. She works in acrylic, building color in loose, layered strokes so every feather and ripple keeps the energy of the brush.</p>
@@ -484,14 +484,14 @@ const ART=[
 ];
 const origPrice=a=>a.price||(a.cat.includes("minis")?MINI_PRICE:null)||"$"+Math.max(MIN_ORIGINAL,Math.round((a.round?a.w*2:a.w+a.h)*RATE/5)*5);
 const dimText=a=>{const q=a.exact?"":" (approx.)"; return a.round?`${a.w} in round${q}`:`${a.w} × ${a.h} in${q}`;};
-const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1600,1057],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1250],"fox":[252,339],"hummingbird":[1422,1011],"pink-cockatoo-blush":[1245,1600],"fall-road":[1600,1255],"green-eye":[1374,1132],"mountain-lake":[1376,1359],"white-horse":[1212,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[574,571],"golden-wave":[1032,1040],"sunflower-meadow":[1026,1010]};
+const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1600,1057],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1250],"fox":[252,339],"hummingbird":[1422,1011],"pink-cockatoo-blush":[1245,1600],"fall-road":[1600,1255],"green-eye":[1374,1132],"mountain-lake":[1376,1359],"white-horse":[1187,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[574,571],"golden-wave":[1032,1040],"sunflower-meadow":[1026,1010]};
 const FILTERS=[["all","All"],["birds","Birds"],["wildlife","Wildlife"],["pets","Pets"],["water","Water"],["landscapes","Landscapes"],["minis","Minis"],["drawings","Drawings"],["sold","Collected"]];
 const EMAIL="audreyascott@hotmail.com";
 // Paste a Formspree form URL here (https://formspree.io/f/xxxxxxx) to have requests emailed to Audrey.
 const FORM_ENDPOINT="https://formspree.io/f/xaeoavll";
 
 const $=id=>document.getElementById(id);
-const IMGV=4;
+const IMGV=5;
 const src=(a,thumb)=>`art/${thumb?"thumb/":""}${a.id}.${a.id==="dachshund"?"webp":"jpg"}?v=${IMGV}`;
 let filter="all", shown=ART, idx=0;
 
