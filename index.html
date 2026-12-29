@@ -272,7 +272,7 @@ model-viewer:not(:defined) .ar-place{display:none}
   <div class="wrap">
     <span class="tag">Original acrylic paintings by Audrey</span>
     <h1>Birds, wild things and the animals we love</h1>
-    <p class="lede">Cockatoos, foxes, fawns and family pets, from palm-sized minis to statement canvases. Tap any painting to see it up close, or hang it on your own wall.</p>
+    <p class="lede">Cockatoos, fawns and family pets, from palm-sized minis to statement canvases. Tap any painting to see it up close, or hang it on your own wall.</p>
   </div>
 </header>
 
@@ -466,8 +466,9 @@ const ART=[
  {id:"moonlit-swan", title:"Moonlit Swan", cat:["birds","water"], w:11, h:14, depth:0.75, edge:"#141a1c", desc:"A swan gliding across a dark pond under a full moon, ripples catching the light."},
  {id:"green-eye", title:"Green Eye Study", cat:["drawings"], w:9, h:7, depth:0.03, edge:"#efedea", medium:"Colored pencil on paper", desc:"A colored-pencil study from Audrey's sketchbook: a green eye with fine lashes and soft rosy skin tones."},
  {id:"fawn", title:"Fawn in the Ferns", cat:["wildlife"], w:6, h:4, depth:0.15, edge:"#3f6b35", desc:"A spotted fawn peeking out from a tangle of leaves and tall grass."},
- {id:"fox", title:"Red Fox in Snow", cat:["wildlife"], w:5, h:7, depth:0.15, edge:"#2c3a4c", desc:"A red fox standing alert in a snowy night meadow."},
  {id:"dachshund", title:"Dachshund Portrait", cat:["pets"], w:10, h:10, depth:0.6, edge:"#3f7a3a", round:true, desc:"A red dachshund looking up from the grass, painted on a round canvas."},
+ {id:"bella", title:"Bella", cat:["pets"], w:5, h:7, depth:0.15, edge:"#a8927f", desc:"A tan pup with tall, pricked ears and a big open smile, painted against a warm, sandy background."},
+ {id:"bubba", title:"Bubba", cat:["pets"], w:9, h:12, depth:0.03, edge:"#8a8172", medium:"Acrylic on paper", desc:"A black dog with a frosted white muzzle, lying down and gazing off to the side with a happy, open-mouthed grin."},
  {id:"longhorn-pond", title:"Longhorn Family by the Pond", cat:["wildlife","landscapes","water"], w:20, h:16, depth:.75, edge:"#7fa84a", desc:"A Texas longhorn and two calves grazing beside a pond on a bright summer day."},
  {id:"phoenix", title:"Phoenix Rising", cat:["birds"], w:16, h:20, depth:.75, edge:"#2a2f55", desc:"A fiery phoenix spreading its wings in coral, gold and crimson against a deep indigo sky."},
  {id:"fall-road", title:"Autumn Lane", cat:["landscapes"], w:10, h:8, depth:0.15, edge:"#2b2f2a", desc:"A winding road past a white rail fence, under trees blazing gold and red."},
@@ -486,7 +487,7 @@ const ART=[
 ];
 const origPrice=a=>a.price||(a.cat.includes("minis")?MINI_PRICE:null)||"$"+Math.max(MIN_ORIGINAL,Math.round((a.round?a.w*2:a.w+a.h)*RATE/5)*5);
 const dimText=a=>{const q=a.exact?"":" (approx.)"; return a.round?`${a.w} in round${q}`:`${a.w} × ${a.h} in${q}`;};
-const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1600,1057],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1250],"fox":[252,339],"hummingbird":[1422,1011],"gnome-trio":[1375,1060],"pink-cockatoo-blush":[1245,1600],"fall-road":[1600,1255],"two-peaks-lake":[1600,1259],"green-eye":[1374,1132],"mountain-lake":[1376,1359],"white-horse":[1187,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"frog":[604,615],"swan-pair":[574,571],"golden-wave":[1032,1040],"sunflower-meadow":[1026,1010]};
+const DIMS={"pink-cockatoo":[984,1249],"white-cockatoo":[1187,1492],"fawn":[1600,1057],"moonlit-swan":[1249,1600],"duckling":[1053,1600],"wild-horse":[1600,1250],"hummingbird":[1422,1011],"gnome-trio":[1375,1060],"pink-cockatoo-blush":[1245,1600],"fall-road":[1600,1255],"two-peaks-lake":[1600,1259],"green-eye":[1374,1132],"mountain-lake":[1376,1359],"white-horse":[1187,1600],"beach-pup":[1137,1144],"phoenix":[1244,1600],"moonrise-mountains":[1068,1074],"longhorn-pond":[1600,1257],"hummingbird-garden":[1600,1200],"longhorn":[1600,1198],"dachshund":[1200,1200],"bella":[928,1305],"bubba":[1200,1600],"frog":[604,615],"swan-pair":[574,571],"golden-wave":[1032,1040],"sunflower-meadow":[1026,1010]};
 const FILTERS=[["all","All"],["birds","Birds"],["wildlife","Wildlife"],["pets","Pets"],["water","Water"],["landscapes","Landscapes"],["minis","Minis"],["drawings","Drawings"],["holiday","Holiday"],["sold","Collected"]];
 const EMAIL="audreyascott@hotmail.com";
 // Paste a Formspree form URL here (https://formspree.io/f/xxxxxxx) to have requests emailed to Audrey.
