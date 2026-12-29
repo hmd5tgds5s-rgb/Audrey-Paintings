@@ -458,6 +458,9 @@ const printsFor=a=>PRINTS.filter(([s])=>!s.startsWith("Canvas")||a.w*a.h>=99);
 const COMMISSIONS=[["Mini, 4×4 in","from $75"],["8×10 in","from $175"],["Round, 10 in","from $200"],["16×20 in","from $375"],["22×28 in","from $550"]];
 const ART=[
  {id:"white-horse", title:"White Horse in the Tall Grass", cat:["wildlife"], w:18, h:24, exact:true, depth:.75, edge:"#25331f", desc:"A white horse glancing back over its shoulder, standing in sunlit grass against a deep green background."},
+ {id:"dachshund", title:"Milo", cat:["pets"], w:10, h:10, depth:0.6, edge:"#3f7a3a", round:true, desc:"A red dachshund looking up from the grass, painted on a round canvas."},
+ {id:"bella", title:"Bella", cat:["pets"], w:5, h:7, depth:0.15, edge:"#a8927f", desc:"A tan pup with tall, pricked ears and a big open smile, painted against a warm, sandy background."},
+ {id:"bubba", title:"Bubba", cat:["pets"], w:9, h:12, depth:0.03, edge:"#8a8172", medium:"Acrylic on paper", desc:"A black dog with a frosted white muzzle, lying down and gazing off to the side with a happy, open-mouthed grin."},
  {id:"pink-cockatoo", title:"Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#8fb0cf", desc:"A Major Mitchell's-style cockatoo glowing coral and pink against a cloudy blue sky."},
  {id:"pink-cockatoo-blush", title:"Pink on Pink Cockatoo", cat:["birds"], w:22, h:28, depth:0.75, edge:"#d9b6e8", desc:"A companion to the blue cockatoo: a rosy-pink cockatoo with a wild, sunlit crest, set against a soft lilac-pink background."},
  {id:"white-cockatoo", title:"Cockatoo in Green", sold:true, cat:["birds"], w:22, h:28, depth:0.75, edge:"#5f8c4f", desc:"Soft white plumage with a pink crest and lilac wings, set against a dappled green."},
@@ -466,9 +469,6 @@ const ART=[
  {id:"moonlit-swan", title:"Moonlit Swan", cat:["birds","water"], w:11, h:14, depth:0.75, edge:"#141a1c", desc:"A swan gliding across a dark pond under a full moon, ripples catching the light."},
  {id:"green-eye", title:"Green Eye Study", cat:["drawings"], w:9, h:7, depth:0.03, edge:"#efedea", medium:"Colored pencil on paper", desc:"A colored-pencil study from Audrey's sketchbook: a green eye with fine lashes and soft rosy skin tones."},
  {id:"fawn", title:"Fawn in the Ferns", cat:["wildlife"], w:6, h:4, depth:0.15, edge:"#3f6b35", desc:"A spotted fawn peeking out from a tangle of leaves and tall grass."},
- {id:"dachshund", title:"Milo", cat:["pets"], w:10, h:10, depth:0.6, edge:"#3f7a3a", round:true, desc:"A red dachshund looking up from the grass, painted on a round canvas."},
- {id:"bella", title:"Bella", cat:["pets"], w:5, h:7, depth:0.15, edge:"#a8927f", desc:"A tan pup with tall, pricked ears and a big open smile, painted against a warm, sandy background."},
- {id:"bubba", title:"Bubba", cat:["pets"], w:9, h:12, depth:0.03, edge:"#8a8172", medium:"Acrylic on paper", desc:"A black dog with a frosted white muzzle, lying down and gazing off to the side with a happy, open-mouthed grin."},
  {id:"longhorn-pond", title:"Longhorn Family by the Pond", cat:["wildlife","landscapes","water"], w:20, h:16, depth:.75, edge:"#7fa84a", desc:"A Texas longhorn and two calves grazing beside a pond on a bright summer day."},
  {id:"phoenix", title:"Phoenix Rising", cat:["birds"], w:16, h:20, depth:.75, edge:"#2a2f55", desc:"A fiery phoenix spreading its wings in coral, gold and crimson against a deep indigo sky."},
  {id:"fall-road", title:"Autumn Lane", cat:["landscapes"], w:10, h:8, depth:0.15, edge:"#2b2f2a", desc:"A winding road past a white rail fence, under trees blazing gold and red."},
